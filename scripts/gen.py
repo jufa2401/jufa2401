@@ -1,132 +1,160 @@
 #!/usr/bin/env python3
-"""Generate the profile SVGs (light + dark) into ../assets. No dependencies."""
+"""Generate the three profile SVGs (light + dark) into ../assets. No dependencies.
+
+All three are 560 px wide: at phone width GitHub scales them to ~0.55, so every text size is >= 20 px
+(>= 11 px effective). Facts come from the CV (career-ops/cv.md); see OWNER-INPUTS.md for the few that do not.
+"""
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+W = 560
 
 THEMES = {
     "light": dict(card="#ffffff", band="#f3f5f8", border="#d0d7de", ink="#1f2328", muted="#59636e",
-                  line="#8c959f", accent="#c2410c", chip="#eef1f4", chipink="#3d444d", tint="#fdeee3"),
+                  line="#8c959f", accent="#c2410c", tint="#fdeee3"),
     "dark": dict(card="#151b23", band="#1d242d", border="#30363d", ink="#f0f3f6", muted="#9198a1",
-                 line="#6e7681", accent="#ff9650", chip="#222a34", chipink="#c9d1d9", tint="#3a2418"),
+                 line="#6e7681", accent="#ff9650", tint="#3a2418"),
 }
 
-W, H = 400, 220
+
+def svg(h, label, body, t):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
+            f'role="img" aria-label="{label}">\n<title>{label}</title>\n'
+            f'<style>text{{font-family:{FONT}}}</style>\n'
+            f'<rect x="0.5" y="0.5" width="{W-1}" height="{h-1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>\n'
+            f'{body}\n</svg>\n')
 
 
-def chip_w(t, size=11):
-    return round(len(t) * size * 0.58 + 16)
+def text(x, y, s, size, fill, weight=400, anchor="start"):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
+            f'text-anchor="{anchor}">{s}</text>')
 
 
-def chips(items, x, y, t, size=11):
-    out, cx = [], x
-    for text in items:
-        w = chip_w(text, size)
-        out.append(f'<rect x="{cx}" y="{y}" width="{w}" height="22" rx="11" fill="{t["chip"]}"/>'
-                   f'<text x="{cx + w/2}" y="{y + 15}" text-anchor="middle" font-size="{size}" '
-                   f'font-weight="500" fill="{t["chipink"]}">{text}</text>')
-        cx += w + 6
-    return "".join(out)
+# ---------------------------------------------------------------- icons (24 px grid, one accent per icon)
+def icon(name, t):
+    L = f'fill="none" stroke="{t["line"]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
+    A = f'fill="none" stroke="{t["accent"]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
+    AF = f'fill="{t["accent"]}"'
+    return {
+        "backend": (f'<rect x="3" y="3" width="18" height="5.2" rx="1.6" {A}/>'
+                    f'<rect x="3" y="9.4" width="18" height="5.2" rx="1.6" {L}/>'
+                    f'<rect x="3" y="15.8" width="18" height="5.2" rx="1.6" {L}/>'),
+        "frontend": (f'<rect x="3" y="4" width="18" height="16" rx="2.4" {L}/><path d="M3 9h18" {L}/>'
+                     f'<circle cx="6.4" cy="6.5" r="1" {AF}/><path d="M9 13.5l-2 2 2 2M15 13.5l2 2-2 2" {A}/>'),
+        "cloud": (f'<path d="M6.5 18.5a4 4 0 0 1-.6-7.95 6 6 0 0 1 11.5-1.3 4.7 4.7 0 0 1 .1 9.25z" {L}/>'
+                  f'<path d="M12 11.5v4M10 13.5h4" {A}/>'),
+        "delivery": (f'<circle cx="6" cy="5.5" r="2.2" {L}/><circle cx="6" cy="18.5" r="2.2" {L}/>'
+                     f'<path d="M6 7.7v8.6" {L}/><circle cx="18" cy="8.5" r="2.2" {A}/>'
+                     f'<path d="M18 10.7a5.5 5.5 0 0 1-5.5 5.5H6" {L}/>'),
+        "data": (f'<ellipse cx="12" cy="6" rx="8" ry="3" {A}/>'
+                 f'<path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" {L}/>'),
+        "ai": (f'<path d="M10 3.5l1.9 5.6 5.6 1.9-5.6 1.9L10 18.5l-1.9-5.6L2.5 11l5.6-1.9z" '
+               f'fill="{t["tint"]}" stroke="{t["accent"]}" stroke-width="1.7" stroke-linejoin="round"/>'
+               f'<path d="M18.5 3v4M16.5 5h4M18.5 15.5v4M16.5 17.5h4" {L}/>'),
+        "lead": (f'<circle cx="9" cy="8" r="3.2" {A}/><path d="M3 19.5c0-3.3 2.7-6 6-6s6 2.7 6 6" {A}/>'
+                 f'<circle cx="17.5" cy="9" r="2.4" {L}/><path d="M17 13.6c2.4.3 4.2 2.2 4.2 4.9" {L}/>'),
+    }[name]
 
 
-def card(title, tagline, chip_items, art, t, label):
-    lines = "".join(f'<text x="24" y="{164 + 24*i}" font-size="20" fill="{t["muted"]}">{ln}</text>'
-                    for i, ln in enumerate(tagline))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">
-<title>{label}</title>
-<style>text{{font-family:{FONT}}}</style>
-<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}"/>
-<path d="M1 96V13a12 12 0 0 1 12-12h374a12 12 0 0 1 12 12v83z" fill="{t["band"]}"/>
-{art}
-<text x="24" y="132" font-size="28" font-weight="700" fill="{t["ink"]}">{title}</text>
-{lines}
-</svg>
-'''
+# ---------------------------------------------------------------- 1. at a glance
+GLANCE = [  # CV: 7+ years, team of 10, joined May 2020 as one of the first engineers
+    ("7+", "years building", "enterprise SaaS"),
+    ("10", "engineers on", "the team I lead"),
+    ("2020", "joined as an", "early engineer"),
+]
+GLANCE_LABEL = ("At a glance: 7+ years building enterprise SaaS; leads a team of 10 engineers; "
+                "joined Consensus in 2020 as an early engineer.")
 
 
-def S(t, w=1.8):
-    return f'stroke="{t["line"]}" stroke-width="{w}"'
+def glance(t):
+    col, out = W / 3, []
+    for i, (n, l1, l2) in enumerate(GLANCE):
+        x = round(i * col + 26)
+        if i:
+            out.append(f'<path d="M{round(i*col)} 22V94" stroke="{t["border"]}" stroke-width="1.2"/>')
+        out += [text(x, 56, n, 38, t["accent"], 700),
+                text(x, 80, l1, 20, t["muted"]), text(x, 102, l2, 20, t["muted"])]
+    return svg(124, GLANCE_LABEL, "\n".join(out), t)
 
 
-def art_platform(t):
-    """Browser window with editor lines and a badge, stacked over three backend slabs."""
-    win = (f'<rect x="96" y="12" width="208" height="46" rx="6" fill="{t["card"]}" {S(t)}/>'
-           f'<path d="M96 25h208" {S(t, 1.5)}/>'
-           f'<circle cx="106" cy="18.5" r="2" fill="{t["line"]}"/><circle cx="114" cy="18.5" r="2" fill="{t["line"]}"/>'
-           f'<path d="M110 34h110M110 42h140M110 50h80" stroke="{t["border"]}" stroke-width="3" stroke-linecap="round"/>'
-           f'<path d="M268 30l3.3 6.7 7.4 1.1-5.4 5.2 1.3 7.3-6.6-3.5-6.6 3.5 1.3-7.3-5.4-5.2 7.4-1.1z" '
-           f'fill="{t["tint"]}" stroke="{t["accent"]}" stroke-width="1.6" stroke-linejoin="round"/>')
-    slabs = "".join(
-        f'<rect x="128" y="{64 + i*10}" width="144" height="8" rx="4" '
-        f'fill="{t["tint"] if i == 0 else t["card"]}" stroke="{t["accent"] if i == 0 else t["line"]}" stroke-width="1.6"/>'
-        for i in range(3))
-    links = f'<path d="M200 58v6" {S(t, 1.6)} stroke-linecap="round"/>'
-    return win + links + slabs
+# ---------------------------------------------------------------- 2. what I work on
+STACK = [  # icon, title, two lines
+    ("backend", "Backend", "C# 14 · .NET 10 · EF Core", "ASP.NET Core · SignalR"),
+    ("frontend", "Frontend", "TypeScript · Angular", "Full-stack, end to end"),
+    ("cloud", "Cloud &amp; IaC", "Azure · AKS · Terraform", "Service Bus · Key Vault"),
+    ("delivery", "Delivery", "GitLab CI/CD · Helm · Flux", "OpenTelemetry · Grafana"),
+    ("data", "Data", "PostgreSQL · SQL Server", "Redis · Cube.js · dbt"),
+    ("ai", "AI engineering", "AI-assisted development", "Agentic workflows · MCP"),
+    ("lead", "Leadership", "Team of 10 engineers", "Hiring &amp; interviews"),
+]
+STACK_LABEL = ("What I work on: Backend: C# 14, .NET 10, EF Core, ASP.NET Core, SignalR. "
+               "Frontend: TypeScript and Angular, full-stack end to end. "
+               "Cloud and IaC: Azure, AKS, Terraform, Service Bus, Key Vault. "
+               "Delivery: GitLab CI/CD, Helm, Flux, OpenTelemetry, Grafana. "
+               "Data: PostgreSQL, SQL Server, Redis, Cube.js, dbt. "
+               "AI engineering: AI-assisted development, agentic workflows, MCP. "
+               "Leadership: a team of 10 engineers, hiring and technical interviews.")
+ROW = 66
 
 
-def art_cloud(t):
-    """Git branch graph feeding a cluster of pods."""
-    git = (f'<path d="M62 20v56M62 36c0 10 16 8 16 20" fill="none" {S(t)} stroke-linecap="round"/>'
-           f'<circle cx="62" cy="20" r="5" fill="{t["card"]}" {S(t)}/>'
-           f'<circle cx="62" cy="48" r="5" fill="{t["card"]}" {S(t)}/>'
-           f'<circle cx="62" cy="76" r="5" fill="{t["card"]}" {S(t)}/>'
-           f'<circle cx="78" cy="56" r="5" fill="{t["tint"]}" stroke="{t["accent"]}" stroke-width="1.8"/>')
-    arrow = (f'<path d="M96 48h58" fill="none" {S(t, 1.6)} stroke-dasharray="3 4" stroke-linecap="round"/>'
-             f'<path d="M150 43l7 5-7 5" fill="none" {S(t, 1.6)} stroke-linecap="round" stroke-linejoin="round"/>')
-    cluster = f'<rect x="170" y="14" width="168" height="68" rx="8" fill="{t["card"]}" {S(t)}/>'
-    for r in range(2):
-        for c in range(5):
-            hot = (r, c) in {(0, 1), (1, 3)}
-            cluster += (f'<rect x="{184 + c*30}" y="{26 + r*26}" width="20" height="18" rx="4" '
-                        f'fill="{t["tint"] if hot else t["band"]}" '
-                        f'stroke="{t["accent"] if hot else t["border"]}" stroke-width="1.6"/>')
-    return git + arrow + cluster
+def stack(t):
+    out, pad = [], 14
+    for i, (ic, title, l1, l2) in enumerate(STACK):
+        y = pad + i * ROW
+        if i:
+            out.append(f'<path d="M24 {y}H{W-24}" stroke="{t["border"]}" stroke-width="1"/>')
+        out.append(f'<g transform="translate(24 {y + 14}) scale(1.6)">{icon(ic, t)}</g>')
+        out.append(text(76, y + 39, title, 22, t["ink"], 700))
+        out.append(text(262, y + 28, l1, 20, t["ink"]))
+        out.append(text(262, y + 53, l2, 20, t["muted"]))
+    return svg(pad * 2 + len(STACK) * ROW, STACK_LABEL, "\n".join(out), t)
 
 
-def art_ai(t):
-    """Assistant speech bubble, a keyed link, and the platform block."""
-    bubble = (f'<path d="M62 20h82a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H92l-14 12V66h-16a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z" '
-              f'fill="{t["card"]}" {S(t)} stroke-linejoin="round"/>'
-              f'<path d="M110 32l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="{t["tint"]}" stroke="{t["accent"]}" '
-              f'stroke-width="1.6" stroke-linejoin="round"/>'
-              f'<path d="M72 54h22M72 44h14" stroke="{t["border"]}" stroke-width="3" stroke-linecap="round"/>')
-    link = (f'<path d="M154 46h30M216 46h30" {S(t, 1.6)} stroke-linecap="round" stroke-dasharray="3 4"/>'
-            f'<rect x="184" y="36" width="32" height="22" rx="5" fill="{t["tint"]}" stroke="{t["accent"]}" stroke-width="1.8"/>'
-            f'<path d="M193 36v-5a7 7 0 0 1 14 0v5" fill="none" stroke="{t["accent"]}" stroke-width="1.8"/>'
-            f'<circle cx="200" cy="47" r="2.4" fill="{t["accent"]}"/>')
-    block = f'<rect x="246" y="18" width="92" height="56" rx="8" fill="{t["card"]}" {S(t)}/>'
-    for r in range(2):
-        for c in range(3):
-            block += (f'<rect x="{258 + c*26}" y="{29 + r*21}" width="18" height="14" rx="3" '
-                      f'fill="{t["band"]}" stroke="{t["border"]}" stroke-width="1.4"/>')
-    return bubble + link + block
+# ---------------------------------------------------------------- 3. experience timeline
+TIMELINE = [  # year, title, subtitle, kind (n normal, c consensus start, l lead)
+    ("2016–20", "DTU · B.Eng.", "Thesis: Microservices &amp; Kubernetes", "n"),
+    ("2018", "San José State University", "Study abroad · CS &amp; Business", "n"),
+    ("2019", "Nexta.io", "Automation Specialist · .NET Core", "n"),
+    ("Jan 2020", "IT Minds", "Software Developer · Angular · .NET", "n"),
+    ("May 2020", "Consensus: early engineer", "Core platform · AKS · Terraform", "c"),
+    ("Jul 2023", "Lead Software Developer", "Team of 10 · agentic workflows", "l"),
+]
+TIMELINE_LABEL = ("Experience timeline: 2016 to 2020 B.Eng. at DTU, thesis on microservices and Kubernetes. "
+                  "2018 study abroad at San José State University. 2019 Automation Specialist at Nexta.io. "
+                  "January 2020 Software Developer at IT Minds. May 2020 early engineer at Consensus, building the core "
+                  "platform on AKS with Terraform. July 2023 Lead Software Developer, leading a team of 10.")
+TROW, TTOP, RAIL = 72, 40, 142
 
 
+def timeline(t):
+    out = []
+    ys = [TTOP + i * TROW for i in range(len(TIMELINE))]
+    ci = next(i for i, e in enumerate(TIMELINE) if e[3] == "c")
+    out.append(f'<path d="M{RAIL} {ys[0]}V{ys[ci]}" stroke="{t["line"]}" stroke-width="2"/>')
+    out.append(f'<path d="M{RAIL} {ys[ci]}V{ys[-1]}" stroke="{t["accent"]}" stroke-width="3"/>')
+    out.append(f'<path d="M{RAIL} {ys[-1]}V{ys[-1] + 34}" stroke="{t["accent"]}" stroke-width="3" '
+               f'stroke-dasharray="2 7" stroke-linecap="round"/>')
+    for (yr, title, sub, kind), y in zip(TIMELINE, ys):
+        hot = kind != "n"
+        if kind == "l":
+            out.append(f'<circle cx="{RAIL}" cy="{y}" r="9" fill="{t["accent"]}"/>')
+        else:
+            out.append(f'<circle cx="{RAIL}" cy="{y}" r="7" fill="{t["card"]}" '
+                       f'stroke="{t["accent"] if hot else t["line"]}" stroke-width="3"/>')
+        out.append(text(RAIL - 24, y + 7, yr, 20, t["accent"] if hot else t["muted"], 700, "end"))
+        out.append(text(RAIL + 28, y + 6, title, 22, t["ink"], 700))
+        out.append(text(RAIL + 28, y + 30, sub, 20, t["muted"]))
+    return svg(ys[-1] + 56, TIMELINE_LABEL, "\n".join(out), t)
 
-CARDS = {
-    "connect-platform": dict(
-        title="Connect platform",
-        tagline=["Full-stack product engineering", "C#/.NET · TypeScript · Angular"],
-        chips=["C#/.NET", "Angular", "TypeScript"], art=art_platform,
-        label="Connect platform: full-stack product engineering with C#/.NET, TypeScript and Angular."),
-    "cloud-kubernetes": dict(
-        title="Cloud &amp; Kubernetes",
-        tagline=["AKS on Azure", "GitOps with Flux · Helm"],
-        chips=["Azure", "Kubernetes", "Flux", "Helm"], art=art_cloud,
-        label="Cloud and Kubernetes: AKS on Azure, GitOps with Flux and Helm."),
-    "ai-integrations": dict(
-        title="AI integrations",
-        tagline=["MCP server for AI assistants", "OAuth sign-in"],
-        chips=["MCP", "OAuth", "AI tooling"], art=art_ai,
-        label="AI integrations: MCP server for AI assistants with OAuth sign-in."),
-}
+
+ASSETS = {"glance": glance, "stack": stack, "timeline": timeline}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for old in OUT.glob("*.svg"):
         old.unlink()
     for mode, t in THEMES.items():
-        for name, c in CARDS.items():
-            (OUT / f"{name}-{mode}.svg").write_text(card(c["title"], c["tagline"], c["chips"], c["art"](t), t, c["label"]))
+        for name, fn in ASSETS.items():
+            (OUT / f"{name}-{mode}.svg").write_text(fn(t))
     print("ok")

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img" aria-label="Connect platform: full-stack product engineering with C#/.NET, TypeScript and Angular.">
-<title>Connect platform: full-stack product engineering with C#/.NET, TypeScript and Angular.</title>
-<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}</style>
-<rect x="0.5" y="0.5" width="399" height="219" rx="12" fill="#ffffff" stroke="#d0d7de"/>
-<path d="M1 96V13a12 12 0 0 1 12-12h374a12 12 0 0 1 12 12v83z" fill="#f3f5f8"/>
-<rect x="96" y="12" width="208" height="46" rx="6" fill="#ffffff" stroke="#8c959f" stroke-width="1.8"/><path d="M96 25h208" stroke="#8c959f" stroke-width="1.5"/><circle cx="106" cy="18.5" r="2" fill="#8c959f"/><circle cx="114" cy="18.5" r="2" fill="#8c959f"/><path d="M110 34h110M110 42h140M110 50h80" stroke="#d0d7de" stroke-width="3" stroke-linecap="round"/><path d="M268 30l3.3 6.7 7.4 1.1-5.4 5.2 1.3 7.3-6.6-3.5-6.6 3.5 1.3-7.3-5.4-5.2 7.4-1.1z" fill="#fdeee3" stroke="#c2410c" stroke-width="1.6" stroke-linejoin="round"/><path d="M200 58v6" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round"/><rect x="128" y="64" width="144" height="8" rx="4" fill="#fdeee3" stroke="#c2410c" stroke-width="1.6"/><rect x="128" y="74" width="144" height="8" rx="4" fill="#ffffff" stroke="#8c959f" stroke-width="1.6"/><rect x="128" y="84" width="144" height="8" rx="4" fill="#ffffff" stroke="#8c959f" stroke-width="1.6"/>
-<text x="24" y="132" font-size="28" font-weight="700" fill="#1f2328">Connect platform</text>
-<text x="24" y="164" font-size="20" fill="#59636e">Full-stack product engineering</text><text x="24" y="188" font-size="20" fill="#59636e">C#/.NET · TypeScript · Angular</text>
-</svg>

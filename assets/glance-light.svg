@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="124" viewBox="0 0 560 124" role="img" aria-label="At a glance: 7+ years building enterprise SaaS; leads a team of 10 engineers; joined Consensus in 2020 as an early engineer.">
+<title>At a glance: 7+ years building enterprise SaaS; leads a team of 10 engineers; joined Consensus in 2020 as an early engineer.</title>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="559" height="123" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="26" y="56" font-size="38" font-weight="700" fill="#c2410c" text-anchor="start">7+</text>
+<text x="26" y="80" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">years building</text>
+<text x="26" y="102" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">enterprise SaaS</text>
+<path d="M187 22V94" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="213" y="56" font-size="38" font-weight="700" fill="#c2410c" text-anchor="start">10</text>
+<text x="213" y="80" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">engineers on</text>
+<text x="213" y="102" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">the team I lead</text>
+<path d="M373 22V94" stroke="#d0d7de" stroke-width="1.2"/>
+<text x="399" y="56" font-size="38" font-weight="700" fill="#c2410c" text-anchor="start">2020</text>
+<text x="399" y="80" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">joined as an</text>
+<text x="399" y="102" font-size="20" font-weight="400" fill="#59636e" text-anchor="start">early engineer</text>
+</svg>
