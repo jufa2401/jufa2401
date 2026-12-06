@@ -1,5 +1,5 @@
 {
- "note": "Aggregates only. 'commits' = distinct non-merge commits by author date year, deduped across GitLab+GitHub by author-time+subject (collapses rebased/cherry-picked copies and migrated repos); sha_deduped_* = dedupe by commit SHA only. Source attribution priority: gitlab > github_work (employer org) > github_personal > github_other_orgs. Collected 2026-12-06 from git history of all branches in repos reachable by the owner; deleted/inaccessible repos not counted. Identities matched by author email/name. active_days = distinct calendar days (author's local date) with at least one of those commits; active_weekdays = the Monday-Friday subset.",
+ "note": "Aggregates only. 'commits' = distinct non-merge commits by author date year, deduped across GitLab+GitHub by author-time+subject (collapses rebased/cherry-picked copies and migrated repos); sha_deduped_* = dedupe by commit SHA only. Source attribution priority: gitlab > github_work (employer org) > github_personal > github_other_orgs. Recounted 2026-12-06: GitHub org counted via API/all branches + PR refs (all repos in the employer org, including archived and never-cloned ones); GitLab from local clones (GitLab not re-countable); personal and other-org GitHub repos from clones of all branches. Deleted/inaccessible repos not counted. Identities matched by author email/name. active_days = distinct calendar days (author's local date) with at least one of those commits; active_weekdays = the Monday-Friday subset.",
  "years": {
   "2016": {
    "commits": 46,
@@ -94,7 +94,7 @@
    },
    "per_source_before_dedupe_nonmerge": {
     "gitlab": 178,
-    "ghwork": 342,
+    "ghwork": 349,
     "ghpersonal": 114,
     "ghother": 0
    },
@@ -114,7 +114,7 @@
    },
    "per_source_before_dedupe_nonmerge": {
     "gitlab": 962,
-    "ghwork": 954,
+    "ghwork": 1028,
     "ghpersonal": 0,
     "ghother": 0
    },
@@ -134,7 +134,7 @@
    },
    "per_source_before_dedupe_nonmerge": {
     "gitlab": 393,
-    "ghwork": 1423,
+    "ghwork": 1516,
     "ghpersonal": 87,
     "ghother": 0
    },
@@ -154,7 +154,7 @@
    },
    "per_source_before_dedupe_nonmerge": {
     "gitlab": 301,
-    "ghwork": 1293,
+    "ghwork": 1314,
     "ghpersonal": 2,
     "ghother": 0
    },
@@ -174,7 +174,7 @@
    },
    "per_source_before_dedupe_nonmerge": {
     "gitlab": 182,
-    "ghwork": 467,
+    "ghwork": 470,
     "ghpersonal": 3,
     "ghother": 0
    },
@@ -182,19 +182,19 @@
    "active_weekdays": 153
   },
   "2025": {
-   "commits": 2245,
-   "commits_incl_merges": 2486,
-   "sha_deduped_nonmerge": 2284,
-   "sha_deduped_all": 2525,
+   "commits": 2246,
+   "commits_incl_merges": 2487,
+   "sha_deduped_nonmerge": 2286,
+   "sha_deduped_all": 2527,
    "by_source": {
     "gitlab": 465,
-    "github_work": 1473,
+    "github_work": 1474,
     "github_personal": 30,
     "github_other_orgs": 277
    },
    "per_source_before_dedupe_nonmerge": {
     "gitlab": 465,
-    "ghwork": 1566,
+    "ghwork": 1619,
     "ghpersonal": 30,
     "ghother": 279
    },
@@ -202,19 +202,19 @@
    "active_weekdays": 209
   },
   "2026": {
-   "commits": 8496,
-   "commits_incl_merges": 12766,
-   "sha_deduped_nonmerge": 13344,
-   "sha_deduped_all": 17614,
+   "commits": 9365,
+   "commits_incl_merges": 13663,
+   "sha_deduped_nonmerge": 15402,
+   "sha_deduped_all": 19700,
    "by_source": {
     "gitlab": 82,
-    "github_work": 8299,
+    "github_work": 9168,
     "github_personal": 114,
     "github_other_orgs": 1
    },
    "per_source_before_dedupe_nonmerge": {
     "gitlab": 84,
-    "ghwork": 13210,
+    "ghwork": 15271,
     "ghpersonal": 114,
     "ghother": 1
    },
@@ -222,5 +222,5 @@
    "active_weekdays": 197
   }
  },
- "total": 16642
+ "total": 17512
 }

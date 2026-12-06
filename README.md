@@ -2,7 +2,7 @@
 ### Lead software engineer building a multi-tenant SaaS platform on .NET and Kubernetes.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/glance-dark.svg"><img src="assets/glance-light.svg" width="560" alt="At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,245, 2026 8,496. 16,135 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. Counted from May 2020; earlier employers used on-premises Git with no records available. Active days per year (days with at least one commit): 2020 177, 2021 234, 2022 244, 2023 211, 2024 154, 2025 222, 2026 217."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/glance-dark.svg"><img src="assets/glance-light.svg" width="560" alt="At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,246, 2026 9,365. 17,005 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. Counted from May 2020; earlier employers used on-premises Git with no records available. Active days per year (days with at least one commit): 2020 177, 2021 234, 2022 244, 2023 211, 2024 154, 2025 222, 2026 217."></picture>
 </p>
 
 <sub>* 2020 has work commits from May only (joined Consensus). Earlier employers used on-premises Git that I no longer have access to, so those years aren't included.</sub>
