@@ -58,13 +58,20 @@ def icon(name, t):
 
 
 # ---------------------------------------------------------------- 1. at a glance
-GLANCE = [  # CV: 7+ years, team of 10, joined May 2020 as one of the first engineers
+GLANCE = [  # CV: 7+ years, lead since Jul 2023, joined May 2020 as one of the first engineers
     ("7+", "years building", "enterprise SaaS"),
-    ("10", "engineers on", "the team I lead"),
+    ("2023", "promoted to", "lead developer"),
     ("2020", "joined as an", "early engineer"),
 ]
-GLANCE_LABEL = ("At a glance: 7+ years building enterprise SaaS; leads a team of 10 engineers; "
-                "joined Consensus in 2020 as an early engineer.")
+import json
+DATA = json.loads((OUT.parent / "data" / "commits-per-year.json").read_text())["years"]
+CHART_YEARS = list(range(2020, 2027))  # Consensus years; 2016-19 stay in the JSON only
+COMMITS = {y: DATA[str(y)]["commits"] for y in CHART_YEARS}
+CHART_MAX = 2500   # bars are linear up to this; a larger year is drawn full height with a break mark
+GLANCE_LABEL = ("At a glance: 7+ years building enterprise SaaS; lead developer since 2023; "
+                "joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: "
+                + ", ".join(f"{y} {COMMITS[y]:,}" for y in CHART_YEARS)
+                + f". {sum(COMMITS.values()):,} in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit.")
 
 
 def glance(t):
@@ -75,7 +82,29 @@ def glance(t):
             out.append(f'<path d="M{round(i*col)} 22V94" stroke="{t["border"]}" stroke-width="1.2"/>')
         out += [text(x, 56, n, 38, t["accent"], 700),
                 text(x, 80, l1, 20, t["muted"]), text(x, 102, l2, 20, t["muted"])]
-    return svg(124, GLANCE_LABEL, "\n".join(out), t)
+    # commits-per-year chart (non-merge commits, deduped across GitLab + GitHub)
+    out.append(f'<path d="M0 124H{W}" stroke="{t["border"]}" stroke-width="1.2"/>')
+    out.append(text(26, 160, "Commits per year", 22, t["ink"], 700))
+    out.append(text(W - 26, 160, f"{sum(COMMITS.values()):,} since 2020", 20, t["muted"], 400, "end"))
+    base, hmax, bw = 316, 112, 46
+    slot = (W - 52) / len(CHART_YEARS)
+    for i, y in enumerate(CHART_YEARS):
+        v = COMMITS[y]
+        cx = round(26 + slot * i + slot / 2)
+        cut = v > CHART_MAX
+        h = hmax if cut else max(2, round(v / CHART_MAX * (hmax - 12)))
+        top = base - h
+        out.append(f'<rect x="{cx - bw // 2}" y="{top}" width="{bw}" height="{h}" rx="3" fill="{t["accent"]}"/>')
+        if cut:  # break mark: two card-coloured slanted gaps
+            for dy in (38, 48):
+                out.append(f'<path d="M{cx - bw // 2 - 3} {top + dy + 6}L{cx + bw // 2 + 3} {top + dy - 6}" '
+                           f'stroke="{t["card"]}" stroke-width="4"/>')
+        out.append(text(cx, top - 8, f"{v:,}", 20, t["ink"], 700, "middle"))
+        out.append(text(cx, base + 28, y, 20, t["muted"], 400, "middle"))
+        if y == 2026:  # most 2026 commits come from agentic, AI-assisted workflows
+            out.append(text(min(cx, W - 26 - 48), base + 52, "AI-assisted", 17, t["accent"], 600, "middle"))
+    out.append(f'<path d="M26 {base}H{W-26}" stroke="{t["line"]}" stroke-width="1.2"/>')
+    return svg(base + 64, GLANCE_LABEL, "\n".join(out), t)
 
 
 # ---------------------------------------------------------------- 2. what I work on
@@ -86,7 +115,7 @@ STACK = [  # icon, title, two lines
     ("delivery", "Delivery", "GitLab CI/CD · Helm · Flux", "OpenTelemetry · Grafana"),
     ("data", "Data", "PostgreSQL · SQL Server", "Redis · Cube.js · dbt"),
     ("ai", "AI engineering", "AI-assisted development", "Agentic workflows · MCP"),
-    ("lead", "Leadership", "Team of 10 engineers", "Hiring &amp; interviews"),
+    ("lead", "Leadership", "Technical leadership", "Hiring &amp; interviews"),
 ]
 STACK_LABEL = ("What I work on: Backend: C# 14, .NET 10, EF Core, ASP.NET Core, SignalR. "
                "Frontend: TypeScript and Angular, full-stack end to end. "
@@ -94,7 +123,7 @@ STACK_LABEL = ("What I work on: Backend: C# 14, .NET 10, EF Core, ASP.NET Core, 
                "Delivery: GitLab CI/CD, Helm, Flux, OpenTelemetry, Grafana. "
                "Data: PostgreSQL, SQL Server, Redis, Cube.js, dbt. "
                "AI engineering: AI-assisted development, agentic workflows, MCP. "
-               "Leadership: a team of 10 engineers, hiring and technical interviews.")
+               "Leadership: technical leadership, hiring and technical interviews.")
 ROW = 66
 
 
@@ -118,12 +147,12 @@ TIMELINE = [  # year, title, subtitle, kind (n normal, c consensus start, l lead
     ("2019", "Nexta.io", "Automation Specialist · .NET Core", "n"),
     ("Jan 2020", "IT Minds", "Software Developer · Angular · .NET", "n"),
     ("May 2020", "Consensus: early engineer", "Core platform · AKS · Terraform", "c"),
-    ("Jul 2023", "Lead Software Developer", "Team of 10 · agentic workflows", "l"),
+    ("Jul 2023", "Lead Software Developer", "Technical lead · agentic workflows", "l"),
 ]
 TIMELINE_LABEL = ("Experience timeline: 2016 to 2020 B.Eng. at DTU, thesis on microservices and Kubernetes. "
                   "2018 study abroad at San José State University. 2019 Automation Specialist at Nexta.io. "
                   "January 2020 Software Developer at IT Minds. May 2020 early engineer at Consensus, building the core "
-                  "platform on AKS with Terraform. July 2023 Lead Software Developer, leading a team of 10.")
+                  "platform on AKS with Terraform. July 2023 Lead Software Developer, technical lead for agentic workflows.")
 TROW, TTOP, RAIL = 72, 40, 142
 
 
@@ -157,4 +186,7 @@ if __name__ == "__main__":
     for mode, t in THEMES.items():
         for name, fn in ASSETS.items():
             (OUT / f"{name}-{mode}.svg").write_text(fn(t))
+    import re
+    rd = OUT.parent / "README.md"
+    rd.write_text(re.sub(r'(assets/glance-light\.svg" width="560" alt=")[^"]*', lambda m: m.group(1) + GLANCE_LABEL, rd.read_text()))
     print("ok")

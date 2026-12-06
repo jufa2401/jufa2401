@@ -1,0 +1,204 @@
+{
+ "note": "Aggregates only. 'commits' = distinct non-merge commits by author date year, deduped across GitLab+GitHub by author-time+subject (collapses rebased/cherry-picked copies and migrated repos); sha_deduped_* = dedupe by commit SHA only. Source attribution priority: gitlab > github_work (employer org) > github_personal > github_other_orgs. Collected 2026-12-06 from git history of all branches in repos reachable by the owner; deleted/inaccessible repos not counted. Identities matched by author email/name.",
+ "years": {
+  "2016": {
+   "commits": 46,
+   "commits_incl_merges": 50,
+   "sha_deduped_nonmerge": 46,
+   "sha_deduped_all": 50,
+   "by_source": {
+    "gitlab": 0,
+    "github_work": 0,
+    "github_personal": 46,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 0,
+    "ghwork": 0,
+    "ghpersonal": 46,
+    "ghother": 0
+   }
+  },
+  "2017": {
+   "commits": 146,
+   "commits_incl_merges": 153,
+   "sha_deduped_nonmerge": 146,
+   "sha_deduped_all": 153,
+   "by_source": {
+    "gitlab": 0,
+    "github_work": 0,
+    "github_personal": 146,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 0,
+    "ghwork": 0,
+    "ghpersonal": 146,
+    "ghother": 0
+   }
+  },
+  "2018": {
+   "commits": 217,
+   "commits_incl_merges": 229,
+   "sha_deduped_nonmerge": 228,
+   "sha_deduped_all": 240,
+   "by_source": {
+    "gitlab": 0,
+    "github_work": 0,
+    "github_personal": 217,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 0,
+    "ghwork": 0,
+    "ghpersonal": 228,
+    "ghother": 0
+   }
+  },
+  "2019": {
+   "commits": 98,
+   "commits_incl_merges": 106,
+   "sha_deduped_nonmerge": 98,
+   "sha_deduped_all": 106,
+   "by_source": {
+    "gitlab": 0,
+    "github_work": 0,
+    "github_personal": 98,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 0,
+    "ghwork": 0,
+    "ghpersonal": 98,
+    "ghother": 0
+   }
+  },
+  "2020": {
+   "commits": 586,
+   "commits_incl_merges": 1486,
+   "sha_deduped_nonmerge": 590,
+   "sha_deduped_all": 1490,
+   "by_source": {
+    "gitlab": 174,
+    "github_work": 298,
+    "github_personal": 114,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 178,
+    "ghwork": 342,
+    "ghpersonal": 114,
+    "ghother": 0
+   }
+  },
+  "2021": {
+   "commits": 1203,
+   "commits_incl_merges": 2161,
+   "sha_deduped_nonmerge": 1340,
+   "sha_deduped_all": 2298,
+   "by_source": {
+    "gitlab": 825,
+    "github_work": 378,
+    "github_personal": 0,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 962,
+    "ghwork": 954,
+    "ghpersonal": 0,
+    "ghother": 0
+   }
+  },
+  "2022": {
+   "commits": 1634,
+   "commits_incl_merges": 2135,
+   "sha_deduped_nonmerge": 1683,
+   "sha_deduped_all": 2184,
+   "by_source": {
+    "gitlab": 361,
+    "github_work": 1201,
+    "github_personal": 72,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 393,
+    "ghwork": 1423,
+    "ghpersonal": 87,
+    "ghother": 0
+   }
+  },
+  "2023": {
+   "commits": 1421,
+   "commits_incl_merges": 1996,
+   "sha_deduped_nonmerge": 1430,
+   "sha_deduped_all": 2005,
+   "by_source": {
+    "gitlab": 294,
+    "github_work": 1125,
+    "github_personal": 2,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 301,
+    "ghwork": 1293,
+    "ghpersonal": 2,
+    "ghother": 0
+   }
+  },
+  "2024": {
+   "commits": 550,
+   "commits_incl_merges": 846,
+   "sha_deduped_nonmerge": 564,
+   "sha_deduped_all": 860,
+   "by_source": {
+    "gitlab": 172,
+    "github_work": 375,
+    "github_personal": 3,
+    "github_other_orgs": 0
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 182,
+    "ghwork": 467,
+    "ghpersonal": 3,
+    "ghother": 0
+   }
+  },
+  "2025": {
+   "commits": 2245,
+   "commits_incl_merges": 2486,
+   "sha_deduped_nonmerge": 2284,
+   "sha_deduped_all": 2525,
+   "by_source": {
+    "gitlab": 465,
+    "github_work": 1473,
+    "github_personal": 30,
+    "github_other_orgs": 277
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 465,
+    "ghwork": 1566,
+    "ghpersonal": 30,
+    "ghother": 279
+   }
+  },
+  "2026": {
+   "commits": 8496,
+   "commits_incl_merges": 12766,
+   "sha_deduped_nonmerge": 13344,
+   "sha_deduped_all": 17614,
+   "by_source": {
+    "gitlab": 82,
+    "github_work": 8299,
+    "github_personal": 114,
+    "github_other_orgs": 1
+   },
+   "per_source_before_dedupe_nonmerge": {
+    "gitlab": 84,
+    "ghwork": 13210,
+    "ghpersonal": 114,
+    "ghother": 1
+   }
+  }
+ },
+ "total": 16642
+}
