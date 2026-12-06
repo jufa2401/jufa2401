@@ -73,7 +73,7 @@ GLANCE_LABEL = ("At a glance: 7+ years building enterprise SaaS; lead developer 
                 "joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: "
                 + ", ".join(f"{y} {COMMITS[y]:,}" for y in CHART_YEARS)
                 + f". {sum(COMMITS.values()):,} in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. "
-                + "Active days per year (days with at least one commit): "
+                + "Counted from May 2020; earlier employers used on-premises Git with no records available. Active days per year (days with at least one commit): "
                 + ", ".join(f"{y} {DAYS[y]}" for y in CHART_YEARS) + ".")
 
 
@@ -104,7 +104,7 @@ def glance(t):
                 out.append(f'<path d="M{cx - bw // 2 - 3} {top + dy + 6}L{cx + bw // 2 + 3} {top + dy - 6}" '
                            f'stroke="{t["card"]}" stroke-width="4"/>')
         out.append(text(cx, top - 8, f"{v:,}", 20, t["ink"], 700, "middle"))
-        out.append(text(cx, base + 28, y, 20, t["muted"], 400, "middle"))
+        out.append(text(cx, base + 28, ("2020*" if y == 2020 else y), 20, t["muted"], 400, "middle"))
         out.append(text(cx, base + 52, f"{DAYS[y]} d", 17, t["muted"], 600, "middle"))
         if y == 2026:  # most 2026 commits come from agentic, AI-assisted workflows
             out.append(text(min(cx, W - 26 - 48), base + 76, "AI-assisted", 17, t["accent"], 600, "middle"))

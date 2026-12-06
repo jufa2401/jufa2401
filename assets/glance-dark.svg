@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="424" viewBox="0 0 560 424" role="img" aria-label="At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,245, 2026 8,496. 16,135 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. Active days per year (days with at least one commit): 2020 177, 2021 234, 2022 244, 2023 211, 2024 154, 2025 222, 2026 217.">
-<title>At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,245, 2026 8,496. 16,135 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. Active days per year (days with at least one commit): 2020 177, 2021 234, 2022 244, 2023 211, 2024 154, 2025 222, 2026 217.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="424" viewBox="0 0 560 424" role="img" aria-label="At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,245, 2026 8,496. 16,135 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. Counted from May 2020; earlier employers used on-premises Git with no records available. Active days per year (days with at least one commit): 2020 177, 2021 234, 2022 244, 2023 211, 2024 154, 2025 222, 2026 217.">
+<title>At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,245, 2026 8,496. 16,135 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. Counted from May 2020; earlier employers used on-premises Git with no records available. Active days per year (days with at least one commit): 2020 177, 2021 234, 2022 244, 2023 211, 2024 154, 2025 222, 2026 217.</title>
 <style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}</style>
 <rect x="0.5" y="0.5" width="559" height="423" rx="12" fill="#151b23" stroke="#30363d"/>
 <text x="26" y="56" font-size="38" font-weight="700" fill="#ff9650" text-anchor="start">7+</text>
@@ -19,7 +19,7 @@
 <text x="534" y="160" font-size="20" font-weight="400" fill="#9198a1" text-anchor="end">16,135 since 2020</text>
 <rect x="39" y="313" width="46" height="23" rx="3" fill="#ff9650"/>
 <text x="62" y="305" font-size="20" font-weight="700" fill="#f0f3f6" text-anchor="middle">586</text>
-<text x="62" y="364" font-size="20" font-weight="400" fill="#9198a1" text-anchor="middle">2020</text>
+<text x="62" y="364" font-size="20" font-weight="400" fill="#9198a1" text-anchor="middle">2020*</text>
 <text x="62" y="388" font-size="17" font-weight="600" fill="#9198a1" text-anchor="middle">177 d</text>
 <rect x="112" y="288" width="46" height="48" rx="3" fill="#ff9650"/>
 <text x="135" y="280" font-size="20" font-weight="700" fill="#f0f3f6" text-anchor="middle">1,203</text>
