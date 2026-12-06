@@ -2,7 +2,7 @@
 ### Lead software engineer building a multi-tenant SaaS platform on .NET and Kubernetes.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/glance-dark.svg"><img src="assets/glance-light.svg" width="560" alt="At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,245, 2026 8,496. 16,135 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/glance-dark.svg"><img src="assets/glance-light.svg" width="560" alt="At a glance: 7+ years building enterprise SaaS; lead developer since 2023; joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: 2020 586, 2021 1,203, 2022 1,634, 2023 1,421, 2024 550, 2025 2,245, 2026 8,496. 16,135 in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. Active days per year (days with at least one commit): 2020 177, 2021 234, 2022 244, 2023 211, 2024 154, 2025 222, 2026 217."></picture>
 </p>
 
 At Consensus, Copenhagen · B.Eng, DTU · [LinkedIn](https://www.linkedin.com/in/justin-fabricius-4ba863163/)

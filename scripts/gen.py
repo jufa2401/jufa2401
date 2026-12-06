@@ -67,11 +67,14 @@ import json
 DATA = json.loads((OUT.parent / "data" / "commits-per-year.json").read_text())["years"]
 CHART_YEARS = list(range(2020, 2027))  # Consensus years; 2016-19 stay in the JSON only
 COMMITS = {y: DATA[str(y)]["commits"] for y in CHART_YEARS}
+DAYS = {y: DATA[str(y)]["active_days"] for y in CHART_YEARS}
 CHART_MAX = 2500   # bars are linear up to this; a larger year is drawn full height with a break mark
 GLANCE_LABEL = ("At a glance: 7+ years building enterprise SaaS; lead developer since 2023; "
                 "joined Consensus in 2020 as an early engineer. Commits per year across GitLab and GitHub: "
                 + ", ".join(f"{y} {COMMITS[y]:,}" for y in CHART_YEARS)
-                + f". {sum(COMMITS.values()):,} in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit.")
+                + f". {sum(COMMITS.values()):,} in total; the 2026 bar, labelled AI-assisted (agentic workflows), is cut to fit. "
+                + "Active days per year (days with at least one commit): "
+                + ", ".join(f"{y} {DAYS[y]}" for y in CHART_YEARS) + ".")
 
 
 def glance(t):
@@ -85,8 +88,9 @@ def glance(t):
     # commits-per-year chart (non-merge commits, deduped across GitLab + GitHub)
     out.append(f'<path d="M0 124H{W}" stroke="{t["border"]}" stroke-width="1.2"/>')
     out.append(text(26, 160, "Commits per year", 22, t["ink"], 700))
+    out.append(text(26, 186, "active days below each year", 17, t["muted"]))
     out.append(text(W - 26, 160, f"{sum(COMMITS.values()):,} since 2020", 20, t["muted"], 400, "end"))
-    base, hmax, bw = 316, 112, 46
+    base, hmax, bw = 336, 112, 46
     slot = (W - 52) / len(CHART_YEARS)
     for i, y in enumerate(CHART_YEARS):
         v = COMMITS[y]
@@ -101,10 +105,11 @@ def glance(t):
                            f'stroke="{t["card"]}" stroke-width="4"/>')
         out.append(text(cx, top - 8, f"{v:,}", 20, t["ink"], 700, "middle"))
         out.append(text(cx, base + 28, y, 20, t["muted"], 400, "middle"))
+        out.append(text(cx, base + 52, f"{DAYS[y]} d", 17, t["muted"], 600, "middle"))
         if y == 2026:  # most 2026 commits come from agentic, AI-assisted workflows
-            out.append(text(min(cx, W - 26 - 48), base + 52, "AI-assisted", 17, t["accent"], 600, "middle"))
+            out.append(text(min(cx, W - 26 - 48), base + 76, "AI-assisted", 17, t["accent"], 600, "middle"))
     out.append(f'<path d="M26 {base}H{W-26}" stroke="{t["line"]}" stroke-width="1.2"/>')
-    return svg(base + 64, GLANCE_LABEL, "\n".join(out), t)
+    return svg(base + 88, GLANCE_LABEL, "\n".join(out), t)
 
 
 # ---------------------------------------------------------------- 2. what I work on

@@ -1,5 +1,5 @@
 {
- "note": "Aggregates only. 'commits' = distinct non-merge commits by author date year, deduped across GitLab+GitHub by author-time+subject (collapses rebased/cherry-picked copies and migrated repos); sha_deduped_* = dedupe by commit SHA only. Source attribution priority: gitlab > github_work (employer org) > github_personal > github_other_orgs. Collected 2026-12-06 from git history of all branches in repos reachable by the owner; deleted/inaccessible repos not counted. Identities matched by author email/name.",
+ "note": "Aggregates only. 'commits' = distinct non-merge commits by author date year, deduped across GitLab+GitHub by author-time+subject (collapses rebased/cherry-picked copies and migrated repos); sha_deduped_* = dedupe by commit SHA only. Source attribution priority: gitlab > github_work (employer org) > github_personal > github_other_orgs. Collected 2026-12-06 from git history of all branches in repos reachable by the owner; deleted/inaccessible repos not counted. Identities matched by author email/name. active_days = distinct calendar days (author's local date) with at least one of those commits; active_weekdays = the Monday-Friday subset.",
  "years": {
   "2016": {
    "commits": 46,
@@ -17,7 +17,9 @@
     "ghwork": 0,
     "ghpersonal": 46,
     "ghother": 0
-   }
+   },
+   "active_days": 12,
+   "active_weekdays": 9
   },
   "2017": {
    "commits": 146,
@@ -35,7 +37,9 @@
     "ghwork": 0,
     "ghpersonal": 146,
     "ghother": 0
-   }
+   },
+   "active_days": 37,
+   "active_weekdays": 32
   },
   "2018": {
    "commits": 217,
@@ -53,7 +57,9 @@
     "ghwork": 0,
     "ghpersonal": 228,
     "ghother": 0
-   }
+   },
+   "active_days": 75,
+   "active_weekdays": 58
   },
   "2019": {
    "commits": 98,
@@ -71,7 +77,9 @@
     "ghwork": 0,
     "ghpersonal": 98,
     "ghother": 0
-   }
+   },
+   "active_days": 40,
+   "active_weekdays": 27
   },
   "2020": {
    "commits": 586,
@@ -89,7 +97,9 @@
     "ghwork": 342,
     "ghpersonal": 114,
     "ghother": 0
-   }
+   },
+   "active_days": 177,
+   "active_weekdays": 144
   },
   "2021": {
    "commits": 1203,
@@ -107,7 +117,9 @@
     "ghwork": 954,
     "ghpersonal": 0,
     "ghother": 0
-   }
+   },
+   "active_days": 234,
+   "active_weekdays": 208
   },
   "2022": {
    "commits": 1634,
@@ -125,7 +137,9 @@
     "ghwork": 1423,
     "ghpersonal": 87,
     "ghother": 0
-   }
+   },
+   "active_days": 244,
+   "active_weekdays": 209
   },
   "2023": {
    "commits": 1421,
@@ -143,7 +157,9 @@
     "ghwork": 1293,
     "ghpersonal": 2,
     "ghother": 0
-   }
+   },
+   "active_days": 211,
+   "active_weekdays": 196
   },
   "2024": {
    "commits": 550,
@@ -161,7 +177,9 @@
     "ghwork": 467,
     "ghpersonal": 3,
     "ghother": 0
-   }
+   },
+   "active_days": 154,
+   "active_weekdays": 153
   },
   "2025": {
    "commits": 2245,
@@ -179,7 +197,9 @@
     "ghwork": 1566,
     "ghpersonal": 30,
     "ghother": 279
-   }
+   },
+   "active_days": 222,
+   "active_weekdays": 209
   },
   "2026": {
    "commits": 8496,
@@ -197,7 +217,9 @@
     "ghwork": 13210,
     "ghpersonal": 114,
     "ghother": 1
-   }
+   },
+   "active_days": 217,
+   "active_weekdays": 197
   }
  },
  "total": 16642
